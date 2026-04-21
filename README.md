@@ -1,0 +1,1 @@
+# love_type_diagnosis
