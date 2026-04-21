@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたの恋愛タイプ診断</title>
+<meta name="description" content="10の質問であなたの恋愛タイプを診断します。8タイプのうち、あなたはどれ?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kurenaido&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fdf8f5;
+    --paper-warm: #f9ecea;
+    --ink: #4a3a3f;
+    --ink-soft: #7a6870;
+    --ink-faint: #b0a0a6;
+    --rose: #e9a0ad;
+    --rose-soft: #f5c9d0;
+    --coral: #f4b5a3;
+    --peach: #fad6c4;
+    --cream: #fbead0;
+    --lilac: #d8c8e0;
+    --accent: #c27380;
+    --accent-soft: #d9a0aa;
+    --line: rgba(194, 115, 128, 0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Shippori Mincho", serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 2;
+    position: relative;
+    overflow-x: hidden;
+    font-weight: 400;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 600px 400px at 10% 10%, rgba(245, 201, 208, 0.45) 0%, transparent 60%),
+      radial-gradient(ellipse 500px 500px at 90% 30%, rgba(250, 214, 196, 0.4) 0%, transparent 60%),
+      radial-gradient(ellipse 700px 400px at 50% 80%, rgba(251, 234, 208, 0.3) 0%, transparent 60%),
+      radial-gradient(ellipse 400px 500px at 20% 90%, rgba(216, 200, 224, 0.3) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' seed='5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: multiply;
+  }
+
+  .container {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    text-align: center;
+    padding: 3rem 0 2.5rem;
+    position: relative;
+  }
+
+  .header-date {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-faint);
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+
+  .header-ornament {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .ornament-heart {
+    display: inline-block;
+    font-size: 1.8rem;
+    animation: heartBeat 2.4s ease-in-out infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+  }
+
+  h1 {
+    font-family: "Shippori Mincho", serif;
+    font-weight: 500;
+    font-size: 1.7rem;
+    color: var(--ink);
+    letter-spacing: 0.08em;
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 .brush {
+    position: relative;
+    display: inline-block;
+  }
+
+  h1 .brush::after {
+    content: "";
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    bottom: 0.1em;
+    height: 0.45em;
+    background: linear-gradient(180deg, transparent 50%, rgba(245, 201, 208, 0.8) 50%, rgba(245, 201, 208, 0.5) 90%, transparent 100%);
+    z-index: -1;
+    border-radius: 4px;
+    transform: skewX(-3deg);
+  }
+
+  .header-sub {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+  }
+
+  .card {
+    background: rgba(253, 248, 245, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 2.75rem 1.85rem;
+    box-shadow:
+      0 2px 0 rgba(194, 115, 128, 0.05),
+      0 12px 40px rgba(194, 115, 128, 0.08);
+    position: relative;
+    animation: cardIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--rose-soft), var(--coral), var(--peach), var(--cream), var(--lilac));
+    opacity: 0.7;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .intro-text {
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 2rem;
+    line-height: 2.1;
+  }
+
+  .intro-text p + p { margin-top: 1rem; }
+
+  .intro-drops {
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+    margin: 2rem 0;
+  }
+
+  .drop {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    opacity: 0.7;
+    filter: blur(1px);
+  }
+
+  .drop:nth-child(1) { background: var(--rose-soft); }
+  .drop:nth-child(2) { background: var(--coral); }
+  .drop:nth-child(3) { background: var(--peach); }
+  .drop:nth-child(4) { background: var(--cream); }
+  .drop:nth-child(5) { background: var(--lilac); }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    width: 100%;
+    padding: 1.15rem 2rem;
+    background: var(--accent);
+    color: var(--paper);
+    border: none;
+    border-radius: 2px;
+    font-family: "Shippori Mincho", serif;
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    box-shadow: 0 4px 0 rgba(194, 115, 128, 0.15);
+  }
+
+  .btn-primary:hover {
+    background: #a85a67;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(194, 115, 128, 0.25);
+  }
+
+  .btn-primary:active { transform: translateY(0); box-shadow: 0 2px 0 rgba(194, 115, 128, 0.15); }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 0.95rem 2rem;
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid var(--accent-soft);
+    border-radius: 2px;
+    font-family: "Shippori Mincho", serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  .btn-secondary:hover {
+    background: var(--rose-soft);
+    color: var(--ink);
+    border-color: var(--accent);
+  }
+
+  .progress { margin-bottom: 2.25rem; }
+
+  .progress-text {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    text-align: center;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.85rem;
+  }
+
+  .progress-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .progress-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(194, 115, 128, 0.15);
+    transition: all 0.4s ease;
+  }
+
+  .progress-dot.active {
+    background: var(--accent);
+    transform: scale(1.3);
+  }
+
+  .question {
+    font-family: "Shippori Mincho", serif;
+    font-size: 1.18rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 1.85rem;
+    line-height: 1.9;
+    text-align: center;
+    letter-spacing: 0.03em;
+  }
+
+  .question::before {
+    content: "❤";
+    display: block;
+    color: var(--accent);
+    font-size: 0.9rem;
+    margin-bottom: 0.85rem;
+    opacity: 0.7;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 0.7rem; }
+
+  .option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 1.15rem 1.35rem;
+    background: rgba(253, 248, 245, 0.55);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-family: "Shippori Mincho", serif;
+    font-weight: 400;
+    font-size: 0.98rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    line-height: 1.75;
+    letter-spacing: 0.02em;
+    animation: optionIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    position: relative;
+  }
+
+  @keyframes optionIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .option:hover {
+    background: var(--paper-warm);
+    border-color: var(--accent-soft);
+    transform: translateX(3px);
+    box-shadow: 0 3px 10px rgba(194, 115, 128, 0.1);
+  }
+
+  .option:active { transform: translateX(1px) scale(0.99); }
+
+  #result-screen { padding: 0; overflow: hidden; }
+
+  .result-color-display {
+    position: relative;
+    height: 180px;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .result-emoji {
+    position: relative;
+    z-index: 3;
+    font-size: 4.5rem;
+    animation: emojiIn 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
+  }
+
+  @keyframes emojiIn {
+    from { opacity: 0; transform: scale(0.5) rotate(-15deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  .watercolor-layer {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.7;
+  }
+
+  .result-content {
+    padding: 2.25rem 1.85rem 3rem;
+  }
+
+  .result-eyebrow {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    text-align: center;
+    color: var(--ink-soft);
+    letter-spacing: 0.3em;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .result-type-name {
+    font-family: "Shippori Mincho", serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    color: var(--ink);
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  .result-type-name .brush-mark {
+    position: relative;
+    display: inline-block;
+  }
+
+  .result-type-name .brush-mark::after {
+    content: "";
+    position: absolute;
+    left: -3%;
+    right: -3%;
+    bottom: 0.05em;
+    height: 0.4em;
+    background: var(--brush-color, var(--rose-soft));
+    opacity: 0.6;
+    z-index: -1;
+    border-radius: 6px;
+    transform: skewX(-4deg);
+  }
+
+  .result-catch {
+    text-align: center;
+    color: var(--accent);
+    font-family: "Shippori Mincho", serif;
+    font-weight: 400;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .result-divider {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 1.75rem;
+  }
+
+  .result-divider-line {
+    width: 60px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .result-description {
+    font-size: 1rem;
+    line-height: 2.15;
+    color: var(--ink);
+    margin-bottom: 2.25rem;
+    letter-spacing: 0.02em;
+  }
+
+  .result-description p + p { margin-top: 1.15rem; }
+
+  .message-section {
+    background: var(--paper-warm);
+    border-left: 3px solid var(--accent);
+    padding: 1.5rem 1.5rem;
+    margin-bottom: 2.25rem;
+    font-family: "Zen Kurenaido", "Shippori Mincho", serif;
+    font-size: 0.98rem;
+    line-height: 2;
+    color: var(--ink);
+  }
+
+  .message-label {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+
+  .advice-section {
+    background: rgba(253, 248, 245, 0.6);
+    border: 1px solid var(--line);
+    padding: 1.75rem 1.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .advice-title {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    text-align: center;
+  }
+
+  .advice-item {
+    margin-bottom: 1.1rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--line);
+  }
+
+  .advice-item:last-child { margin-bottom: 0; }
+
+  .advice-label {
+    font-family: "Shippori Mincho", serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.1em;
+  }
+
+  .advice-value {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--ink);
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 1.1rem 1.5rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 2px;
+    font-family: "Shippori Mincho", serif;
+    font-size: 0.98rem;
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .share-btn:hover {
+    background: var(--ink-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(74, 58, 63, 0.2);
+  }
+
+  .share-btn svg { width: 15px; height: 15px; }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    color: var(--ink-faint);
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (min-width: 768px) {
+    h1 { font-size: 2rem; }
+    .result-type-name { font-size: 2rem; }
+    .card { padding: 3.5rem 2.75rem; }
+    .result-content { padding: 2.75rem 2.75rem 3.25rem; }
+    .question { font-size: 1.25rem; }
+    .result-color-display { height: 220px; }
+    .result-emoji { font-size: 5.5rem; }
+  }
+
+  @media (max-width: 380px) {
+    h1 { font-size: 1.5rem; }
+    .result-type-name { font-size: 1.4rem; }
+    .card { padding: 2.25rem 1.4rem; }
+    .result-content { padding: 2rem 1.4rem 2.5rem; }
+    .result-emoji { font-size: 4rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-date">Love Type Check</div>
+    <div class="header-ornament">
+      <span class="ornament-heart">❤</span>
+    </div>
+    <h1>あなたの<br><span class="brush">恋愛タイプ</span>診断</h1>
+    <div class="header-sub">— which love type are you? —</div>
+  </header>
+
+  <!-- スタート画面 -->
+  <section id="start-screen" class="card">
+    <div class="intro-text">
+      <p>恋愛の仕方って、その人らしさがいちばん出るもの。全力で走る人もいれば、じっくり待つ人、気づけば愛が重くなっちゃう人もいる。</p>
+      <p>10の質問であなたのタイプを8つのうちからお答えします。当たってるかも...ってなったら、シェアして友達のタイプも聞いてみて。</p>
+    </div>
+    <div class="intro-drops">
+      <span class="drop"></span>
+      <span class="drop"></span>
+      <span class="drop"></span>
+      <span class="drop"></span>
+      <span class="drop"></span>
+    </div>
+    <button class="btn-primary" onclick="startQuiz()">
+      <span>診断スタート</span>
+    </button>
+  </section>
+
+  <!-- 質問画面 -->
+  <section id="quiz-screen" class="card hidden">
+    <div class="progress">
+      <div class="progress-text" id="progress-text">Question 1 of 10</div>
+      <div class="progress-dots" id="progress-dots"></div>
+    </div>
+    <div class="question" id="question-text"></div>
+    <div class="options" id="options-container"></div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="result-screen" class="card hidden">
+    <div class="result-color-display" id="color-display">
+      <div class="result-emoji" id="result-emoji"></div>
+    </div>
+    <div class="result-content">
+      <div class="result-eyebrow">Your Type</div>
+      <div class="result-type-name" id="result-type-name"></div>
+      <div class="result-catch" id="result-catch"></div>
+      <div class="result-divider"><span class="result-divider-line"></span></div>
+      <div class="result-description" id="result-description"></div>
+      <div class="message-section">
+        <span class="message-label">A note for you</span>
+        <div id="result-message"></div>
+      </div>
+      <div class="advice-section">
+        <div class="advice-title">Love Notes</div>
+        <div id="advice-list"></div>
+      </div>
+      <div class="actions">
+        <a id="share-x" class="share-btn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>Xでシェアする</span>
+        </a>
+        <button class="btn-secondary" onclick="restart()">もう一度診断する</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>— Love Type Check —</p>
+  </footer>
+</div>
+
+<script>
+// 軸:A(動く)/R(待つ)、F(すぐ惚れ)/S(じっくり)、H(ハート)/N(現実)
+
+const questions = [
+  { q: "気になる人ができた時、まずどうする?", options: [
+    { text: "とにかく距離を縮めにいく。即アタック", score: { A: 2, F: 2, H: 1 } },
+    { text: "SNSとか徹底リサーチしてから動く", score: { A: 2, F: 1, N: 2 } },
+    { text: "自分からは動けない。気づいてもらいたい", score: { R: 2, S: 1, H: 1 } },
+    { text: "様子見。向こうから来たら考える", score: { R: 2, S: 1, N: 2 } }
+  ]},
+  { q: "好きな人のLINEの返信が遅い。どう思う?", options: [
+    { text: "世界が終わった気持ち。何回も見返す", score: { F: 1, H: 2, A: 1 } },
+    { text: "嫉妬で頭いっぱい。誰といるのか気になる", score: { A: 2, H: 1, N: 1 } },
+    { text: "忙しいんだろうな、と冷静に考える", score: { N: 2, S: 1 } },
+    { text: "そもそも自分から連絡してないかも", score: { R: 2, S: 1, N: 1 } }
+  ]},
+  { q: "恋愛で友達から言われがちなこと", options: [
+    { text: "「また恋してるの?」「すぐ本気になるよね」", score: { A: 1, F: 2, H: 2 } },
+    { text: "「重くない?」「彼氏大事にしすぎ」", score: { A: 1, S: 2, H: 2 } },
+    { text: "「冷たいよね」「恋愛に厳しすぎ」", score: { S: 1, N: 2, A: 1 } },
+    { text: "「もっと動かないと出会い無いよ」", score: { R: 2, S: 1 } }
+  ]},
+  { q: "好きになるきっかけは?", options: [
+    { text: "一目見た瞬間。直感で「この人」って分かる", score: { F: 2, H: 2 } },
+    { text: "話していくうちにじわじわ好きになる", score: { S: 2, H: 1 } },
+    { text: "条件や価値観が合うと分かって好きになる", score: { S: 2, N: 2 } },
+    { text: "相手から好意を向けられて気になりはじめる", score: { R: 2, H: 1 } }
+  ]},
+  { q: "恋人ができたら、どんな付き合い方をしたい?", options: [
+    { text: "毎日連絡、できるだけ一緒にいたい", score: { A: 1, H: 2, F: 1 } },
+    { text: "相手のことは全部把握しておきたい", score: { A: 2, F: 1, N: 1 } },
+    { text: "程よい距離感で、楽しく過ごしたい", score: { F: 1, N: 2, R: 1 } },
+    { text: "将来を見据えた、長く続く関係がいい", score: { S: 2, N: 2, A: 1 } }
+  ]},
+  { q: "マッチングアプリでの行動は?", options: [
+    { text: "気になる人には全員自分からメッセージ", score: { A: 2, F: 1, N: 1 } },
+    { text: "条件で絞って、厳選してからメッセージ", score: { A: 1, S: 2, N: 2 } },
+    { text: "メッセージは来るけど、自分からは送れない", score: { R: 2, S: 1 } },
+    { text: "そもそも使ってない/運命を待ってる", score: { R: 2, F: 1, H: 2 } }
+  ]},
+  { q: "理想の恋愛シチュエーションは?", options: [
+    { text: "運命みたいな出会い。映画のワンシーン", score: { R: 1, F: 2, H: 2 } },
+    { text: "好きすぎて、相手のことを全部知りたい", score: { A: 1, S: 1, H: 2 } },
+    { text: "お互いに自立して、程よく一緒にいる", score: { N: 2, R: 1, S: 1 } },
+    { text: "将来まで見据えた、誠実で安定した関係", score: { S: 2, N: 2 } }
+  ]},
+  { q: "恋人と喧嘩した時、あなたは?", options: [
+    { text: "泣いちゃう。感情が爆発する", score: { F: 1, H: 2 } },
+    { text: "相手の行動を問い詰めちゃう", score: { A: 2, H: 1, N: 1 } },
+    { text: "冷静に問題点を話し合いたい", score: { N: 2, S: 1, A: 1 } },
+    { text: "言い返せない。飲み込んで我慢", score: { R: 2, S: 1, H: 1 } }
+  ]},
+  { q: "片想いの期間、どれくらい続きがち?", options: [
+    { text: "短い。好きになったらすぐ動く", score: { A: 2, F: 2 } },
+    { text: "かなり長い。数年単位のことも", score: { R: 2, S: 1, H: 2 } },
+    { text: "脳内で完結しがち。現実では何もしない", score: { R: 2, F: 1, H: 2 } },
+    { text: "そもそも片想いしない。好きになる前に判断", score: { S: 1, N: 2 } }
+  ]},
+  { q: "恋愛は人生の優先順位で言うと?", options: [
+    { text: "1位。恋してる時がいちばん輝く", score: { A: 1, F: 1, H: 2 } },
+    { text: "高め。でも相手にも同じくらい求める", score: { A: 2, S: 1, H: 1 } },
+    { text: "中くらい。いい人がいたら、くらい", score: { R: 1, N: 2 } },
+    { text: "低め。自分の時間や仕事のほうが大事", score: { R: 2, S: 1, N: 2 } }
+  ]}
+];
+
+const results = {
+  // 動く × すぐ惚れ × ハート
+  AFH: {
+    name: "恋は全力投球タイプ",
+    emoji: "🔥",
+    catch: "好きになったらもう止まらない",
+    color: "#e55a4a",
+    washColor: "#f4b5a3",
+    description: [
+      "あなたの恋愛は、とにかく全力投球タイプ。いいなと思ったら即アタックするし、好きになったら寝ても覚めても相手のことばかり。友達から「また恋してるの?」って言われがちだけど、本人は毎回本気。",
+      "恋愛スイッチが入った時のパワーは誰にも負けないし、その熱量が相手に届くこともある。ただ燃え尽きるのも早いので、長く続く恋のためには少しペース配分を覚えるといいかも。"
+    ],
+    message: "全力で人を好きになれることは、ものすごい才能です。傷つくこともあるけど、その分ちゃんと満たされる恋もしてきたはず。恋をしてる自分を責めないで、大切にしてあげてください。",
+    advice: [
+      { label: "あなたの恋愛の強み", value: "迷わないストレートさ。熱量と行動力で相手を動かせる。" },
+      { label: "気をつけたいこと", value: "自分の感情に溺れて、相手のペースを無視しちゃうこと。" },
+      { label: "相性がいいタイプ", value: "落ち着きのある「ひとりが好きタイプ」。熱量のバランスが取れる。" }
+    ]
+  },
+  // 動く × じっくり × ハート
+  ASH: {
+    name: "気づけば愛が重いタイプ",
+    emoji: "💘",
+    catch: "普通に好きなだけなのに、重いって言われる",
+    color: "#c9457a",
+    washColor: "#e9a0bb",
+    description: [
+      "最初は冷静ぶってるのに、好きになった瞬間ギアが重めに入る。LINEの返信が遅いだけで世界が終わるし、相手の予定は全部把握しておきたい。記念日は全部覚えてるし、サプライズも欠かさない。",
+      "本人的には「普通に好きなだけ」なのに、周りからは「愛が重い」って言われがち。でも愛情深く尽くせるのは、大事にできる相手にしか見せない特別な面。それがちゃんと伝わる相手に出会うと最強。"
+    ],
+    message: "あなたの愛が重いって言われるのは、それだけ一生懸命に相手を大切にしてるから。その深い愛を受け止めてくれる人は必ずいます。軽いフリして好きになるより、あなたらしく愛せばいい。",
+    advice: [
+      { label: "あなたの恋愛の強み", value: "圧倒的な愛情量と、尽くせる誠実さ。一途さ。" },
+      { label: "気をつけたいこと", value: "相手の反応に一喜一憂しすぎて、疲れちゃうこと。" },
+      { label: "相性がいいタイプ", value: "包容力のある「結婚逆算タイプ」。重さを愛情と受け取ってくれる。" }
+    ]
+  },
+  // 動く × すぐ惚れ × 現実
+  AFN: {
+    name: "束縛しがち独占欲タイプ",
+    emoji: "🔐",
+    catch: "気になる人のことは全部知っておきたい",
+    color: "#a63e5e",
+    washColor: "#d48aa0",
+    description: [
+      "気になったらすぐ動くし、付き合ったら全部知りたくなる。「今日誰と会ってた?」「女の子いた?」が口癖で、SNSもチェックしちゃう。本人は愛情表現のつもりだけど、相手からすると若干ヒヤッとする瞬間がある。",
+      "嫉妬=愛。自分のものになってほしいし、そうなってくれないと不安。でもこの独占欲の裏には「失いたくない」って気持ちがあって、それだけ相手を大事に思ってる証拠でもある。"
+    ],
+    message: "独占したくなるほど好きになれる人に出会えたことは、それだけで幸せなこと。ただ相手を縛るよりも、「一緒にいたいから来てほしい」って伝え方にすると、二人の関係がもっと深くなります。",
+    advice: [
+      { label: "あなたの恋愛の強み", value: "確かな愛情と、相手への強い関心。情熱的な愛し方。" },
+      { label: "気をつけたいこと", value: "不安から相手を管理しようとすると、逆に距離ができること。" },
+      { label: "相性がいいタイプ", value: "オープンな「恋は全力投球タイプ」。隠し事がなく安心できる。" }
+    ]
+  },
+  // 動く × じっくり × 現実
+  ASN: {
+    name: "結婚逆算タイプ",
+    emoji: "📋",
+    catch: "時間と感情の無駄遣いはしない",
+    color: "#8a5a4e",
+    washColor: "#c89688",
+    description: [
+      "友達の間では「恋愛に厳しい人」で通ってる。でも本人的には「時間と感情の無駄遣いをしたくないだけ」。気になる人ができたら、ちゃんと将来まで見据えて動く。条件も感情もちゃんと見て判断するタイプ。",
+      "遊びの恋愛には興味がなく、関わる相手は厳選する。冷めてると言われがちだけど、本当は慎重なだけ。一度この人と決めたら誠実に向き合える、長期的なパートナーに向いたタイプです。"
+    ],
+    message: "冷静に見えるだけで、あなただってちゃんと感情はある。ただ、大切にしたい人に対してはその感情を見せていい。条件を超えて「この人がいい」って思える瞬間を、大事にしてください。",
+    advice: [
+      { label: "あなたの恋愛の強み", value: "見極めの正確さと、決めた相手への誠実さ。長続きする。" },
+      { label: "気をつけたいこと", value: "条件で絞りすぎて、大事な直感を見落とすこと。" },
+      { label: "相性がいいタイプ", value: "感情豊かな「気づけば愛が重いタイプ」。お互いに補完し合える。" }
+    ]
+  },
+  // 待つ × すぐ惚れ × ハート
+  RFH: {
+    name: "夢見がちロマンチストタイプ",
+    emoji: "🌙",
+    catch: "頭の中ではもう結婚式まで済んでる",
+    color: "#b87eb4",
+    washColor: "#d8b5d4",
+    description: [
+      "頭の中ではもう結婚式まで済んでるのに、現実では何もアクションを起こしていない。韓ドラ脳、少女漫画脳。「運命の人」を本気で信じていて、いつか王子様が現れると思ってる。",
+      "空想の中では大恋愛中だけど、実際は片想いのまま何年も。周りからは「夢見すぎ」って言われがちだけど、この純粋さこそが魅力。ときめきを失わないあなたは、恋愛において一番豊かな人かもしれない。"
+    ],
+    message: "夢を見続けられることは、立派な才能です。ただ、夢の中だけで完結させるのはもったいない。好きな人には、ほんの少しでいいから現実でも「気になってる」って気持ちを出してみて。",
+    advice: [
+      { label: "あなたの恋愛の強み", value: "純粋な気持ちと豊かな想像力。ときめきを忘れない感性。" },
+      { label: "気をつけたいこと", value: "現実の相手を、理想の姿に重ねすぎちゃうこと。" },
+      { label: "相性がいいタイプ", value: "行動派の「恋は全力投球タイプ」。あなたの夢を現実に変えてくれる。" }
+    ]
+  },
+  // 待つ × すぐ惚れ × 現実
+  RFN: {
+    name: "ゆるっと恋愛タイプ",
+    emoji: "🍹",
+    catch: "来るもの拒まず、去るもの追わず",
+    color: "#d8a84e",
+    washColor: "#f0d488",
+    description: [
+      "来るもの拒まず、去るもの追わず。恋愛にあんまり重いものを求めてない。楽しければいいじゃん派。好きな人はいるけど、別に今じゃなくてもいいかも、くらいの温度感で恋愛してる。",
+      "ゆるく楽しみたい派で、執着や重い愛は苦手。でもその軽やかさが相手を楽にすることもあるし、自分のペースを保てる賢さでもある。恋愛で自分を見失わない、大人のバランス感覚の持ち主。"
+    ],
+    message: "ゆるさは冷たさとは違います。あなたなりの優しさで、相手にもプレッシャーをかけずに関われてる。ただ、本当に大切だと思う人が現れた時は、少しだけ本気を出す練習もしてみて。",
+    advice: [
+      { label: "あなたの恋愛の強み", value: "自分を見失わない落ち着きと、相手に重さを与えない軽やかさ。" },
+      { label: "気をつけたいこと", value: "あまりにゆるすぎて、大切な人を逃しちゃうこと。" },
+      { label: "相性がいいタイプ", value: "情熱的な「気づけば愛が重いタイプ」。熱量の差がちょうどいい。" }
+    ]
+  },
+  // 待つ × じっくり × ハート
+  RSH: {
+    name: "沼りがち一途タイプ",
+    emoji: "🌊",
+    catch: "自分から動けないのに、好きになったらとことん",
+    color: "#4e7a98",
+    washColor: "#96b4c8",
+    description: [
+      "自分から動けないのに、好きになったらとことん好き。片想い歴が長くなりがちで、SNSで相手の投稿に毎回いいねはするけど、リプはできない。気持ちを外に出すのが苦手なのに、内側では大恋愛中。",
+      "一人の人をずっと想い続けられる一途さは、あなたの何よりの魅力。ただ、想ってるだけじゃ相手には届かないこともある。少しの勇気で、その深い気持ちを伝える方法も見つけていけるといいかも。"
+    ],
+    message: "深く長く想える気持ちは、なかなかできることじゃありません。片想いで終わる恋も、ちゃんとあなたの中に残ってる。勇気を出せずに終わった恋を、自分を責める材料にしないでください。",
+    advice: [
+      { label: "あなたの恋愛の強み", value: "深い一途さと、一人の人をずっと大切に想える心の深さ。" },
+      { label: "気をつけたいこと", value: "想うだけで満足してしまい、動かないまま終わっちゃうこと。" },
+      { label: "相性がいいタイプ", value: "動いてくれる「恋は全力投球タイプ」。あなたの気持ちに気づいてくれる。" }
+    ]
+  },
+  // 待つ × じっくり × 現実
+  RSN: {
+    name: "待ちの姿勢ガチ勢タイプ",
+    emoji: "🍵",
+    catch: "好きなら向こうから来るでしょ",
+    color: "#5a7a68",
+    washColor: "#a8c0b0",
+    description: [
+      "自分から動くのが本当に無理。「好きなら向こうから来るでしょ」の精神で何年も片想いを続けがち。マッチングアプリでも自分からメッセージしない。チャンスを逃してる自覚はある、でも動けない。",
+      "恋愛そのものにそこまでエネルギーを使いたくないのかも。一人の時間も大事だし、無理して動くくらいなら自然体でいたい。自分のペースで生きられる、大人な自立タイプでもあります。"
+    ],
+    message: "待てることは、決して悪いことじゃない。焦って行動してミスマッチを生むより、自分のペースで丁寧に見つけた関係のほうが長く続きます。ただ、一歩だけ踏み出す勇気が人生を変える瞬間もある。",
+    advice: [
+      { label: "あなたの恋愛の強み", value: "流されない自立心と、自分のペースを守る強さ。" },
+      { label: "気をつけたいこと", value: "機会そのものを逃して、気になる人が他の人のものに。" },
+      { label: "相性がいいタイプ", value: "動いてくれる「束縛しがち独占欲タイプ」。あなたを放っておかない。" }
+    ]
+  }
+};
+
+let currentQuestion = 0;
+let scores = { A: 0, R: 0, F: 0, S: 0, H: 0, N: 0 };
+
+function startQuiz() {
+  document.getElementById("start-screen").classList.add("hidden");
+  document.getElementById("quiz-screen").classList.remove("hidden");
+  currentQuestion = 0;
+  scores = { A: 0, R: 0, F: 0, S: 0, H: 0, N: 0 };
+  initProgressDots();
+  showQuestion();
+}
+
+function initProgressDots() {
+  const dotsContainer = document.getElementById("progress-dots");
+  dotsContainer.innerHTML = "";
+  for (let i = 0; i < questions.length; i++) {
+    const dot = document.createElement("div");
+    dot.className = "progress-dot";
+    dotsContainer.appendChild(dot);
+  }
+}
+
+function showQuestion() {
+  const q = questions[currentQuestion];
+  document.getElementById("question-text").textContent = q.q;
+  document.getElementById("progress-text").textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+
+  const dots = document.querySelectorAll(".progress-dot");
+  dots.forEach((dot, idx) => {
+    dot.classList.toggle("active", idx <= currentQuestion);
+  });
+
+  const container = document.getElementById("options-container");
+  container.innerHTML = "";
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = opt.text;
+    btn.style.animationDelay = `${idx * 0.08}s`;
+    btn.onclick = () => selectOption(opt.score);
+    container.appendChild(btn);
+  });
+
+  document.getElementById("quiz-screen").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function selectOption(score) {
+  for (const key in score) scores[key] += score[key];
+  currentQuestion++;
+  if (currentQuestion < questions.length) {
+    const card = document.getElementById("quiz-screen");
+    card.style.transition = "opacity 0.3s ease";
+    card.style.opacity = "0";
+    setTimeout(() => {
+      showQuestion();
+      card.style.opacity = "1";
+    }, 300);
+  } else {
+    showResult();
+  }
+}
+
+function determineType() {
+  // 同点時は後者(R, S, N)を優先
+  const a = scores.A > scores.R ? "A" : "R";
+  const f = scores.F > scores.S ? "F" : "S";
+  const h = scores.H > scores.N ? "H" : "N";
+  return a + f + h;
+}
+
+function showResult() {
+  document.getElementById("quiz-screen").classList.add("hidden");
+  const resultScreen = document.getElementById("result-screen");
+  resultScreen.classList.remove("hidden");
+
+  const type = determineType();
+  const r = results[type];
+
+  const display = document.getElementById("color-display");
+  display.style.background = `linear-gradient(135deg, ${r.washColor}50 0%, #fdf8f5 100%)`;
+
+  // 背景の水彩レイヤー追加(絵文字は残す)
+  const existingLayers = display.querySelectorAll(".watercolor-layer");
+  existingLayers.forEach(l => l.remove());
+
+  const positions = [
+    { x: 25, y: 45, size: 180, opacity: 0.55 },
+    { x: 70, y: 40, size: 150, opacity: 0.45 },
+    { x: 50, y: 70, size: 160, opacity: 0.5 }
+  ];
+
+  positions.forEach((pos, i) => {
+    const layer = document.createElement("div");
+    layer.className = "watercolor-layer";
+    layer.style.left = `${pos.x}%`;
+    layer.style.top = `${pos.y}%`;
+    layer.style.width = `${pos.size}px`;
+    layer.style.height = `${pos.size}px`;
+    layer.style.background = i % 2 === 0 ? r.color : r.washColor;
+    layer.style.opacity = pos.opacity;
+    layer.style.transform = "translate(-50%, -50%)";
+    layer.style.animation = `floatLove ${4 + i}s ease-in-out infinite ${i * 0.3}s alternate`;
+    display.insertBefore(layer, display.firstChild);
+  });
+
+  if (!document.getElementById("float-keyframes")) {
+    const style = document.createElement("style");
+    style.id = "float-keyframes";
+    style.textContent = `
+      @keyframes floatLove {
+        from { transform: translate(-50%, -50%) scale(1); }
+        to { transform: translate(-50%, -60%) scale(1.08); }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  document.getElementById("result-emoji").textContent = r.emoji;
+  document.getElementById("result-type-name").innerHTML = `<span class="brush-mark" style="--brush-color: ${r.washColor}">${r.name}</span>`;
+  document.getElementById("result-catch").textContent = r.catch;
+
+  const descEl = document.getElementById("result-description");
+  descEl.innerHTML = r.description.map(p => `<p>${p}</p>`).join("");
+
+  document.getElementById("result-message").textContent = r.message;
+
+  const adviceList = document.getElementById("advice-list");
+  adviceList.innerHTML = r.advice.map(a => `
+    <div class="advice-item">
+      <div class="advice-label">${a.label}</div>
+      <div class="advice-value">${a.value}</div>
+    </div>
+  `).join("");
+
+  const shareText = `わたしの恋愛タイプは「${r.name}」でした${r.emoji}\n${r.catch}\n#恋愛タイプ診断`;
+  const shareUrl = window.location.href.split("?")[0];
+  document.getElementById("share-x").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+
+  resultScreen.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function restart() {
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("start-screen").classList.remove("hidden");
+  document.getElementById("start-screen").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+</script>
+</body>
+</html>
